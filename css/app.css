@@ -30,7 +30,7 @@ dialog::backdrop{background:rgb(29 20 15/.7)}
 #slam span{font:400 clamp(4rem,16vw,13rem)/1 var(--display);padding:.1em .35em .16em;background:var(--c);color:var(--k);border:8px solid var(--ink);border-radius:.25em;box-shadow:0 14px 0 var(--ink);animation:slam 1s ease-in both}
 @keyframes slam{0%{opacity:0;transform:scale(2.6) rotate(-9deg)}18%{opacity:1;transform:scale(.93) rotate(-3deg)}28%{transform:scale(1.04) rotate(-3deg)}36%,80%{opacity:1;transform:scale(1) rotate(-3deg)}100%{opacity:0;transform:scale(1.1) rotate(-3deg)}}
 .confetti{position:fixed;left:50%;top:62%;z-index:60;pointer-events:none}
-.cheerer{position:fixed;right:5vw;bottom:84px;z-index:60;width:clamp(120px,16vw,230px);pointer-events:none;transform-origin:50% 100%;animation:cheer 1.5s ease-in-out both;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 -4px 0 #fff)}
+.cheerer{position:fixed;left:0;right:0;margin:0 auto;bottom:84px;z-index:60;width:min(620px,70vw);pointer-events:none;transform-origin:50% 100%;animation:cheer 1.5s ease-in-out both;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 -4px 0 #fff)}
 @keyframes cheer{0%{opacity:0;transform:translateY(60px)}12%{opacity:1;transform:scale(1.2,.8)}30%{transform:translateY(-70px) scale(.95,1.1) rotate(-8deg)}46%{transform:scale(1.15,.85)}64%{transform:translateY(-45px) rotate(8deg)}82%{opacity:1;transform:scale(1.08,.92)}100%{opacity:0;transform:none}}
 .confetti i{position:absolute;width:12px;height:18px;border:2px solid var(--ink);border-radius:3px}
 

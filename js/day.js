@@ -5,9 +5,12 @@
 
   var DAYS = ['mon', 'tue', 'wed', 'thu', 'fri'];
   var q = new URLSearchParams(location.search);
+  var term = +(window.TERM || q.get('term')) || 1;
   var week = +(window.WEEK || q.get('week')) || 1;
-  if (week > 1 && !window['STORY_WEEK' + week]) week = 1;
-  var days = week > 1 ? window['STORY_WEEK' + week] : window.STORY_DAYS;
+  function data(t, w) { return window[t > 1 ? 'STORY_T' + t + 'W' + w : w > 1 ? 'STORY_WEEK' + w : 'STORY_DAYS']; }
+  if (!data(term, week)) { term = 1; week = 1; }
+  var days = data(term, week);
+  var path = (term > 1 ? '&term=' + term : '') + (week > 1 ? '&week=' + week : '');
   var key = window.DAY || q.get('day');
   if (!days[key]) key = 'mon';
   var d = days[key];
@@ -16,7 +19,7 @@
   if (window.PICS) { COLOUR = window.PICS[0]; LINE = window.PICS[1]; }
 
   FX.bindSettings();
-  $('planLink').href = 'plan.html?week=' + week + '&day=' + key;
+  $('planLink').href = 'plan.html?' + (term > 1 ? 'term=' + term + '&' : '') + 'week=' + week + '&day=' + key;
   document.title = d.day + ' with ' + d.who;
   document.documentElement.style.setProperty('--day', d.band);
   document.documentElement.style.setProperty('--dayink', d.ink);
@@ -31,12 +34,16 @@
       return '<span class="a" data-k="' + k + '" style="--c:' + colour[k] + '"><sup aria-hidden="true">' + k + '</sup>' + w + '</span>';
     });
   }
+  // A {key:words} mark is never cut in half, even when the words end with a full stop or ? inside speech marks.
+  function sentences(p) {
+    return p.match(/(?:(?!\{\d+:[^}]*[.!?]”\}\s+[A-Z“{])(?:\{[^}]*\}|[^.!?{]))*(?:\{\d+:[^}]*[.!?]”\}\s+(?=[A-Z“{])|[.!?]+”?\s*|$)/g).filter(Boolean);
+  }
   function story() {
     return d.paragraphs.map(function (p) {
-      return '<p>' + p.match(/[^.!?]+[.!?]+”?\s*/g).map(function (s) { return '<span class="s">' + marks(s) + '</span>'; }).join('') + '</p>';
+      return '<p>' + sentences(p).map(function (s) { return '<span class="s">' + marks(s) + '</span>'; }).join('') + '</p>';
     }).join('');
   }
-  var fixHtml = d.fix.replace(/\{([^|]+)\|([^}]+)\}/g, function (_, w, r) { return '<span class="m"><s>' + w + '</s><b>' + r + '</b></span>'; });
+  var fixHtml = d.fix.replace(/\{([^|}]+)\|([^|}]+)(?:\|[^}]*)?\}/g, function (_, w, r) { return '<span class="m"><s>' + w + '</s><b>' + r + '</b></span>'; });
 
   FX.letters(document.querySelector('#screen h1'), d.title);
   all('.title', function (n) { n.textContent = d.title; });
@@ -46,13 +53,14 @@
   $('buddy').src = face(d);
   $('story').innerHTML = story();
   $('paper').innerHTML = story();
+  if (d.tip) all('.tip', function (n) { n.textContent = d.tip; n.hidden = false; });
   $('fix').innerHTML = fixHtml;
   $('paperFix').innerHTML = fixHtml;
   document.querySelector('.a4 .band b').textContent = d.day + ' with ' + d.who;
 
   DAYS.forEach(function (k) {
     var a = document.createElement('a'), img = document.createElement('img');
-    a.href = '?day=' + k + (week > 1 ? '&week=' + week : '');
+    a.href = '?day=' + k + path;
     a.title = days[k].day + ' with ' + days[k].who;
     if (k === key) a.setAttribute('aria-current', 'page');
     img.src = face(days[k]);
@@ -66,6 +74,7 @@
   var total = d.tasks.reduce(function (n, t) { return n + finds(t.k).length; }, 0);
   for (var i = 0; i < total; i++) $('pips').appendChild(document.createElement('i'));
 
+  function icon(k) { return 'img/icons/key' + ('0' + k).slice(-2) + '.webp'; }
   function finds(k) { return document.querySelectorAll('#story .a[data-k="' + k + '"]'); }
   function isOn(k) { return $('k' + k).getAttribute('aria-pressed') === 'true'; }
 
@@ -75,7 +84,7 @@
     all('#pips i', function (p, i) { p.classList.toggle('on', i < n); });
     if (n === total && !celebrated) {
       celebrated = true;
-      FX.confetti(face(d));
+      FX.confetti('img/banner/cheer.webp');
       FX.sound('cheer');
       $('note').textContent = 'All ' + total + ' found. Nice work, squad!';
     }
@@ -96,7 +105,7 @@
     b.id = 'k' + t.k;
     b.style.setProperty('--c', t.c);
     b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = '<span class="num">' + t.k + '</span><span class="name">' + t.n + '</span><span class="count">find ' + count + '</span><small>' + t.p + '</small><small><i>' + t.test + '</i></small>';
+    b.innerHTML = '<span class="badge"><img src="' + icon(t.k) + '" alt=""><span class="num">' + t.k + '</span></span><span class="name">' + t.n + '</span><span class="count">find ' + count + '</span><small>' + t.p + '</small><small><i>' + t.test + '</i></small>';
     b.onclick = function () {
       current = t;
       unhint();
@@ -108,7 +117,7 @@
     };
     $('keys').appendChild(b);
     var li = document.createElement('li');
-    li.innerHTML = '<i style="--c:' + t.c + '">' + t.k + '</i><span><b>' + t.n + '</b><small>' + t.p + '</small><small><em>' + t.test + '</em></small></span><u></u>';
+    li.innerHTML = '<span class="badge"><i style="--c:' + t.c + '">' + t.k + '</i><img src="' + icon(t.k) + '" alt=""></span><span><b>' + t.n + '</b><small>' + t.p + '</small><small><em>' + t.test + '</em></small></span><u></u>';
     $('hunt').appendChild(li);
   });
   tally();
@@ -244,6 +253,8 @@
   };
   $('print').onclick = function () {
     var i = $('sheetPic');
-    (i.decode ? i.decode() : Promise.resolve()).then(function () { window.print(); }, function () { window.print(); });
+    Promise.all([i].concat([].slice.call(document.querySelectorAll('#hunt img'))).map(function (x) {
+      return x.decode ? x.decode().catch(function () {}) : null;
+    })).then(function () { window.print(); });
   };
 })();

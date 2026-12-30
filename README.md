@@ -23,10 +23,10 @@ Run `node tools/validate.js`.
 - Sound is off until you tick it. "Animations off" is also followed automatically if the computer asks for reduced motion.
 
 ## Lesson plans
-`plan.html?week=1` (week), `plan.html?week=1&day=mon` (one lesson), `plan.html?week=1&day=all` (print all five) and `plan.html?term=1`. Story titles and tasks come from the data files. Intentions, curriculum quotes and special character links are at the top of `js/plan.js`.
+For Term 2 add `term=2&` (for example `plan.html?term=2&week=1`). `plan.html?week=1` (week), `plan.html?week=1&day=mon` (one lesson), `plan.html?week=1&day=all` (print all five) and `plan.html?term=1`. Story titles and tasks come from the data files. Intentions, curriculum quotes and special character links are at the top of `js/plan.js`.
 
 ## Adding a week
-Add the data file, load it in `day.html` and `js/day.js`, add it to `tools/validate.js`, raise `BUILT_WEEKS` in `js/app.js`, and add its plan notes in `js/plan.js` and `js/plan-days.js`.
+Add the data file (`data/t2w06.js` sets `window.STORY_T2W6`), load it in `day.html` and `plan.html`, raise the term’s number in `BUILT` in `js/app.js`, and add its plan notes in `js/plan.js` and `js/plan-days.js`. The validator picks up new files by itself.
 
 ## Fonts
 Lilita One (headings) and Andika (reading text), both self-hosted under the SIL Open Font License.
