@@ -55,6 +55,33 @@
         'Day 5 (check): no hints. Students self-mark and you collect the sheets.'
       ],
       character: 'Aroha (Others): talk about how Major makes room for Mrs Rangi in Friday’s story.'
+    },
+    4: {
+      intention: 'We are learning to use adverbs and adverbial phrases to tell how, when and where, and to check our past tense verbs.',
+      own: 'I can write a sentence that tells how, when or where, with the correct past tense verb.',
+      words: ['enormous', 'strolled', 'greedily'],
+      knowledge: ['Clauses contain a subject and a verb, while adverbial phrases do not.', 'Editing includes checking for correct spelling.', 'Rereading each sentence and paragraph while writing ensures the writing makes sense and sounds right.'],
+      practice: ['Expanding sentences using adverbial phrases'],
+      sequence: ['Days 1–4: students start on their own from the Learn it box. Model the how, when, where questions and past tense fixes during marking.', 'Day 5 (check): no hints. Students self-mark and you collect the sheets.'],
+      character: 'Manaaki: talk about how Coco helps her team in her own way.'
+    },
+    5: {
+      intention: 'We are learning to use adverbial phrases to open our sentences, and to put a comma after an opener.',
+      own: 'I can start a sentence with an adverbial phrase and put a comma after it.',
+      words: ['invention', 'vanished', 'shallows'],
+      knowledge: ['Clauses contain a subject and a verb, while adverbial phrases do not.', 'Editing includes checking that known punctuation and layout conventions have been used correctly.'],
+      practice: ['Expanding sentences using adverbial phrases', 'Making edits to draft paragraphs using known punctuation'],
+      sequence: ['Days 1–4: students start on their own from the Learn it box. Model moving a phrase to the front and adding a comma.', 'Day 5 (check): no hints. Students self-mark and you collect the sheets.'],
+      character: 'Aroha (Others): talk about how to say sorry, as Chomp could after Thursday’s story.'
+    },
+    6: {
+      intention: 'We are learning to join ideas with and, but, or and so, and to put a comma before but and so when they join two sentences.',
+      own: 'I can join two sentences with but or so and put the comma in the right place.',
+      words: ['recipe', 'swelled', 'compliments'],
+      knowledge: ['Clauses contain a subject and a verb, while adverbial phrases do not.', 'Editing includes checking that known punctuation and layout conventions have been used correctly.'],
+      practice: ['Making edits to draft paragraphs using known punctuation'],
+      sequence: ['Days 1–4: students start on their own from the Learn it box. Test each comma by covering one side of the joining word.', 'Day 5 (check): no hints. Students self-mark and you collect the sheets.'],
+      character: 'Aroha (Others): talk about how Mrs Rangi responds when the accident happens.'
     }
   };
 

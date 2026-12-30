@@ -2,7 +2,7 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   FX.bindSettings();
-  var BUILT_WEEKS = 3; // Term 1 weeks with story files. Raise this as you add weeks.
+  var BUILT_WEEKS = 6; // Term 1 weeks with story files. Raise this as you add weeks.
   var DAYS = ['mon', 'tue', 'wed', 'thu', 'fri'];
   function built(term, week) { return term.term === 1 && week >= 1 && week <= BUILT_WEEKS; }
   function href(i, week) { return 'day.html?day=' + DAYS[i] + (week > 1 ? '&week=' + week : ''); }

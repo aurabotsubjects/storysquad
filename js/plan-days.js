@@ -21,5 +21,26 @@ window.PLAN_DAYS = {
  wed: ['tell a simile from other uses of “like” and “as”', 'Compare “I like paint” with “Her brush flicked like a lizard’s tongue”.', '“As grumpy as a wet cat” is one simile, although it uses “as” twice.', 'vanished, squawked, queue', 'Explain why the cat comparison suits Major.', 0],
  thu: ['use “as … as” to make a comparison', 'Build one aloud: as quiet as …, then choose the most surprising ending.', '“Emergency” names the type of biscuit. It is not in the adjective task.', 'innocent, crumbs, tummy', 'Rewrite a “like” simile from the story using “as … as”.', 0],
  fri: ['choose adjectives that tell the reader something new', 'Compare “a door” with “a sturdy door”. Ask what we now know.', '“Rusty” is an adjective, but the task asks only about the first sentence.', 'sturdy, familiar, muttered', 'Swap one adjective and explain how the picture changes.', 2]
+},
+4: {
+ mon: ['find words that tell how and where', 'Ask “bounced how?” and “bounced where?”.', '“Then” and “just” are also adverbs. The task asks only about two sentences.', 'enormous, record, clipboard', 'Add a “when” phrase to the first sentence of paragraph 2.', 0],
+ tue: ['ask how or where about a verb', 'Point to “flew” and ask “where?”.', '“Across the field” also tells where, but sits after “boomed”, which the task does not ask about. Praise it.', 'gripped, boomed, fluffy', 'Find another adverbial phrase in the story.', 2],
+ wed: ['highlight a whole adverbial phrase', 'Show that “under a shady tree” answers “lay where?”.', '“Shady” is an adjective inside a phrase. It counts as part of key 4 today.', 'strolled, lazily, adjusted', 'Move a phrase to the start of its sentence and add a comma.', 0],
+ thu: ['find several adverbs and phrases', 'In “Chomp charged”, ask “how?” then “where?”.', '“Along behind him” is also a correct phrase outside the task.', 'twitch, greedily, gobbled', 'Add a “when” phrase to “We won!”', 0],
+ fri: ['find phrases that tell where and how long', 'Ask “how long did he grin?”.', '“In Major’s wing” also tells where. Accept and praise it; the task does not ask for it.', 'relay, baton, blur', 'Write what Major did the next morning.', 0]
+},
+5: {
+ mon: ['open a sentence with a phrase and a comma', 'Move “across the sand” to the front and add the comma.', '“Onto the beach” and “at last” are phrases outside the task.', 'invention, blender, vanished', 'Rewrite one story sentence so that it starts with a phrase.', 0],
+ tue: ['find phrases that tell when or how long', 'Ask “how long?” of “For ten whole minutes”.', '“On the beach” is also a phrase, outside the task.', 'pendulum, warning, shore', 'Rewrite one story sentence so that it starts with a phrase.', 0],
+ wed: ['find phrases that tell when and where', 'Ask “when?” then “where?” of the “Before long” sentence.', '“All day”, “by sunset” and “past the wharf” also count, outside the task.', 'tide, wharf, steer', 'Rewrite one story sentence so that it starts with a phrase.', 0],
+ thu: ['find phrases that tell how or where', 'Show “In a flash” is about speed, not light.', '“Them” is not a subject. “Ordered” is a verb the task does not ask for.', 'flavour, wobbled, toppled', 'Rewrite one story sentence so that it starts with a phrase.', 0],
+ fri: ['check the comma after an opener', 'Cover the opener and read what is left.', '“Then” is an adverb but the task counts phrases only.', 'grumbled, shallows, waded', 'Rewrite one story sentence so that it starts with a phrase.', 1]
+},
+6: {
+ mon: ['use a comma before “but”', 'Cover each side of “, but” and check both are sentences.', 'Only the joining words in paragraph 2 count.', 'recipe, whisk, battery', 'Join two short sentences from the story with a joining word.', 0],
+ tue: ['use “so” to show a result', 'Ask “what happened because of that?”.', 'Only the joining words in paragraph 2 count.', 'yeast, swelled, ceiling', 'Join two short sentences from the story with a joining word.', 1],
+ wed: ['choose between and, but, or', 'Swap “or” for “and” and ask what changes.', 'Only the joining words in paragraph 2 count.', 'confess, vanished, icing', 'Join two short sentences from the story with a joining word.', 1],
+ thu: ['decide whether a comma is needed', 'Compare “grabbed a mitt and opened” with “buzzed, but Chomp was busy”.', 'Only the joining words in paragraph 2 count.', 'mitt, imagining, compliments', 'Join two short sentences from the story with a joining word.', 1],
+ fri: ['pick the joining word that fits the meaning', 'Change one “but” to “so” and read it aloud.', 'Only the joining words in paragraph 2 count.', 'apron, stern, whispered', 'Join two short sentences from the story with a joining word.', 1]
 }
 };
