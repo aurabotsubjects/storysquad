@@ -1,10 +1,10 @@
 // Run: node tools/validate.js
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const window={};
-for(const f of ['t1w01','t1w02','t1w03','t1w04','t1w05','t1w06'])vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../data/'+f+'.js'),'utf8'),{window});
+for(const f of ['t1w01','t1w02','t1w03','t1w04','t1w05','t1w06','t1w07','t1w08','t1w09','t1w10'])vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../data/'+f+'.js'),'utf8'),{window});
 const words=s=>s.replace(/<[^>]+>/g,'').split(/\s+/).filter(Boolean).length;
 let bad=0;
-for(const [wk,days] of [[1,window.STORY_DAYS],[2,window.STORY_WEEK2],[3,window.STORY_WEEK3],[4,window.STORY_WEEK4],[5,window.STORY_WEEK5],[6,window.STORY_WEEK6]]){
+for(const [wk,days] of [[1,window.STORY_DAYS],[2,window.STORY_WEEK2],[3,window.STORY_WEEK3],[4,window.STORY_WEEK4],[5,window.STORY_WEEK5],[6,window.STORY_WEEK6],[7,window.STORY_WEEK7],[8,window.STORY_WEEK8],[9,window.STORY_WEEK9],[10,window.STORY_WEEK10]]){
   for(const k of ['mon','tue','wed','thu','fri']){
     const d=days[k],err=m=>{bad++;console.log(`Week ${wk} ${k}: ${m}`)};
     if(!d){bad++;console.log(`Week ${wk}: ${k} is missing`);continue}

@@ -82,6 +82,42 @@
       practice: ['Making edits to draft paragraphs using known punctuation'],
       sequence: ['Days 1–4: students start on their own from the Learn it box. Test each comma by covering one side of the joining word.', 'Day 5 (check): no hints. Students self-mark and you collect the sheets.'],
       character: 'Aroha (Others): talk about how Mrs Rangi responds when the accident happens.'
+    },
+    7: {
+      intention: 'We are learning to join ideas, to use similes to help our reader picture things, and to choose between its and it’s.',
+      own: 'I can write a joined sentence or a simile, and use its and it’s correctly.',
+      words: ['lullaby', 'tempting', 'snuggled'],
+      knowledge: ['A simile is a comparison between two things using ‘like’ or ‘as’.', 'Editing includes checking that known punctuation and layout conventions have been used correctly.'],
+      practice: ['Making edits to draft paragraphs using known punctuation'],
+      sequence: ['Days 1–4: students start on their own from the Learn it box. Model the “it is / it has” test during marking.', 'Day 5 (check): no hints. Students self-mark and you collect the sheets.'],
+      character: 'Manaaki: talk about how we care for animals that depend on us.'
+    },
+    8: {
+      intention: 'We are learning to find subjects, verbs and adverbials, and to make our verbs agree with their subjects.',
+      own: 'I can write a sentence where the subject and verb agree, and add how or where.',
+      words: ['henhouse', 'flock', 'shearing'],
+      knowledge: ['Clauses contain a subject and a verb, while adverbial phrases do not.', 'Editing includes checking that known punctuation and layout conventions have been used correctly.'],
+      practice: ['Expanding sentences using adverbial phrases'],
+      sequence: ['Days 1–4: students start on their own from the Learn it box. Read each fix aloud and ask “one or more than one?”.', 'Day 5 (check): no hints. Students self-mark and you collect the sheets.'],
+      character: 'Aroha (Others): talk about how Major protects the smallest one.'
+    },
+    9: {
+      intention: 'We are learning to use adjectives, adverbials and joining words, and to use apostrophes correctly.',
+      own: 'I can write a detailed sentence and use an apostrophe for owning or for missing letters.',
+      words: ['gloopy', 'drooped', 'miserable'],
+      knowledge: ['Clauses contain a subject and a verb, while adverbial phrases do not.', 'Editing includes checking that known punctuation and layout conventions have been used correctly.'],
+      practice: ['Expanding sentences using adverbial phrases', 'Making edits to draft paragraphs using known punctuation'],
+      sequence: ['Days 1–4: students start on their own from the Learn it box. For each apostrophe ask “owning, missing letters or neither?”.', 'Day 5 (check): no hints. Students self-mark and you collect the sheets.'],
+      character: 'Aroha (Others): talk about what Major gives up for the others.'
+    },
+    10: {
+      intention: 'We are learning to use everything from this term in our own writing and to edit it carefully.',
+      own: 'I can write a sentence with a clear subject and verb, add detail, and check it.',
+      words: ['enormous', 'startled', 'assembly'],
+      knowledge: ['Clauses contain a subject and a verb, while adverbial phrases do not.', 'A simile is a comparison between two things using ‘like’ or ‘as’.', 'Editing includes checking that known punctuation and layout conventions have been used correctly.'],
+      practice: ['Making edits to draft paragraphs using known punctuation'],
+      sequence: ['Days 1–4: students work independently and explain their answers during marking.', 'Day 5 (check): no hints. Take the end of term writing sample as well.'],
+      character: 'Aroha (Others): talk about why Major shares the star.'
     }
   };
 

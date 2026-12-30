@@ -42,5 +42,33 @@ window.PLAN_DAYS = {
  wed: ['choose between and, but, or', 'Swap “or” for “and” and ask what changes.', 'Only the joining words in paragraph 2 count.', 'confess, vanished, icing', 'Join two short sentences from the story with a joining word.', 1],
  thu: ['decide whether a comma is needed', 'Compare “grabbed a mitt and opened” with “buzzed, but Chomp was busy”.', 'Only the joining words in paragraph 2 count.', 'mitt, imagining, compliments', 'Join two short sentences from the story with a joining word.', 1],
  fri: ['pick the joining word that fits the meaning', 'Change one “but” to “so” and read it aloud.', 'Only the joining words in paragraph 2 count.', 'apron, stern, whispered', 'Join two short sentences from the story with a joining word.', 1]
+},
+7: {
+ mon: ['tell its from it’s', 'Read “it is” into each gap.', 'Only the joining words in paragraph 2 count.', 'palace, boring, snapped', 'Add a simile to another sentence in the story.', 1],
+ tue: ['test it’s by saying “it is”', 'Try “it is case” and hear that it fails.', 'Only the joining words in paragraph 2 count.', 'lullaby, cymbals, hoodie', 'Add a simile to another sentence in the story.', 1],
+ wed: ['find real similes', 'Name the two things each simile compares.', 'Only the joining words in paragraph 2 count.', 'peered, wriggled, mystery', 'Add a simile to another sentence in the story.', 0],
+ thu: ['use it’s for “it has”', 'Expand “It’s been” to “It has been”.', 'Only the joining words in paragraph 2 count.', 'trusted, tempting, instead', 'Add a simile to another sentence in the story.', 1],
+ fri: ['use its to show belonging', 'Compare “its shelf” with “his shelf”.', 'Only the joining words in paragraph 2 count.', 'strict, trotted, snuggled', 'Add a simile to another sentence in the story.', 1]
+},
+8: {
+ mon: ['match the verb to one or many', 'Say “the hen flaps, the hens flap”.', 'The tasks ask only about the named sentences. Praise other correct finds.', 'henhouse, yolk, gumboot', 'Make one subject in the story plural and change its verb.', 0],
+ tue: ['treat two joined subjects as plural', 'Swap “Boomer and the cow” for “they”.', 'The tasks ask only about the named sentences. Praise other correct finds.', 'paddock, clattered, trotted', 'Make one subject in the story plural and change its verb.', 0],
+ wed: ['find the real subject in a long phrase', 'Cover “of sheep” and read the sentence.', 'The tasks ask only about the named sentences. Praise other correct finds.', 'flock, shearing, tricky', 'Make one subject in the story plural and change its verb.', 0],
+ thu: ['choose was or were', 'Change one pig to two and read it again.', 'The tasks ask only about the named sentences. Praise other correct finds.', 'pigpen, gurgled, fiercely', 'Make one subject in the story plural and change its verb.', 0],
+ fri: ['use a singular verb after each and every', 'Compare “every lamb has” with “all lambs have”.', 'The tasks ask only about the named sentences. Praise other correct finds.', 'visitor, scrambled, noticeboard', 'Make one subject in the story plural and change its verb.', 0]
+},
+9: {
+ mon: ['use ’s to show owning', 'Ask “whose desk?”.', 'The tasks ask only about the named sentences. Praise other correct finds.', 'hammered, sagged, proudly', 'Add an adjective and an adverbial phrase to one story sentence.', 1],
+ tue: ['spot missing letters', 'Stretch “don’t” back to “do not”.', 'The tasks ask only about the named sentences. Praise other correct finds.', 'encore, flicked, mop', 'Add an adjective and an adverbial phrase to one story sentence.', 1],
+ wed: ['place the apostrophe for one or many owners', 'Compare one duck’s pond with two ducks’ pond.', 'The tasks ask only about the named sentences. Praise other correct finds.', 'gloopy, blinked, rude', 'Add an adjective and an adverbial phrase to one story sentence.', 1],
+ thu: ['leave apostrophes out of plurals', 'Ask “does the pie own anything?”.', 'The tasks ask only about the named sentences. Praise other correct finds.', 'drooped, beachy, sunscreen', 'Add an adjective and an adverbial phrase to one story sentence.', 1],
+ fri: ['tell its from it’s', 'Read “it is colour” and hear that it fails.', 'The tasks ask only about the named sentences. Praise other correct finds.', 'miserable, crept, muttered', 'Add an adjective and an adverbial phrase to one story sentence.', 1]
+},
+10: {
+ mon: ['find verbs that share one subject', 'Ask a student to prove one answer with its test.', 'The tasks ask only about the named sentences. Praise other correct finds.', 'confetti, startled, assembly', 'Improve one story sentence and explain the change.', 0],
+ tue: ['find adjectives in pairs', 'Ask a student to prove one answer with its test.', 'The tasks ask only about the named sentences. Praise other correct finds.', 'confetti, startled, assembly', 'Improve one story sentence and explain the change.', 0],
+ wed: ['check what makes a simile', 'Ask a student to prove one answer with its test.', 'The tasks ask only about the named sentences. Praise other correct finds.', 'confetti, startled, assembly', 'Improve one story sentence and explain the change.', 0],
+ thu: ['find how and where', 'Ask a student to prove one answer with its test.', 'The tasks ask only about the named sentences. Praise other correct finds.', 'confetti, startled, assembly', 'Improve one story sentence and explain the change.', 0],
+ fri: ['use every key from the term', 'Ask a student to prove one answer with its test.', 'The tasks ask only about the named sentences. Praise other correct finds.', 'confetti, startled, assembly', 'Improve one story sentence and explain the change.', 0]
 }
 };
