@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-NZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Monday with Tiko</title>
+<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/day.css"></head>
+<body>
+<nav class="bar"><a href="index.html">Home</a>
+<button id="vScreen" aria-pressed="true">Teaching screen</button><button id="vSheet" aria-pressed="false">Printed sheet</button>
+<label class="sheetOnly"><input type="checkbox" id="line"> Colouring-in</label>
+<label class="sheetOnly"><input type="checkbox" id="ans"> Answer key</label>
+<button class="sheetOnly" id="print">Print</button></nav>
+<section id="screen">
+<header><h1></h1><button id="timer">Start timer (10:00)</button></header>
+<img class="pic" src="img/print/mon-tiko.webp" alt="Tiko flying a bathtub over startled sheep">
+<p class="learn"></p>
+<div class="cols"><div><div id="story"></div>
+<div class="box"><h2>Fix it</h2><p id="fix"></p><button id="nextFix">Next fix</button></div>
+<div class="box"><h2>Your turn</h2><p class="turn"></p></div></div>
+<aside><div id="keys"></div><p id="note" aria-live="polite">Pick a key to mark it.</p>
+<button id="hint">Hint</button> <button id="all">Show all</button> <button id="clear">Clear</button></aside></div>
+</section>
+<section id="sheet" hidden><div class="a4">
+<div class="band"><b>Monday with Tiko</b><span>Name ______________ Date ________</span></div>
+<img class="pic" id="sheetPic" src="img/print/mon-tiko.webp" alt="">
+<p class="learn"></p>
+<div class="cols"><div class="box"><h2>① Read: <span class="title"></span></h2><div id="paper"></div></div>
+<div class="box"><h2>② Hunt: highlight and number</h2><ol id="hunt"></ol></div></div>
+<div class="box"><h2>③ Fix it! Find 5 mistakes</h2><p id="paperFix"></p><div class="rule"></div><div class="rule"></div></div>
+<div class="box"><h2>④ Your turn <span>Score ____ / 17</span></h2><p class="turn"></p><div class="rule"></div></div>
+</div></section>
+<script src="data/t1w01.js"></script><script src="js/day.js"></script>
+</body></html>

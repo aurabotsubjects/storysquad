@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Story Squad</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="hero">
+  <img class="hero-art" src="img/banner/home.webp" width="1672" height="941" alt="The five squad characters leaping out of a giant open book">
+  <div class="hero-text">
+    <h1 id="appName">Story Squad</h1>
+    <p>A story, a hunt and a sentence of your own, every day.</p>
+  </div>
+</header>
+
+<main>
+  <section class="today-bar">
+    <button id="todayBtn" class="btn-today" type="button">Today</button>
+    <p id="todayText" aria-live="polite"></p>
+  </section>
+
+  <p id="loadError" class="error" hidden></p>
+
+  <section aria-labelledby="squadHead">
+    <h2 id="squadHead">Who’s coming?</h2>
+    <ul class="squad" id="squad"></ul>
+  </section>
+
+  <section aria-labelledby="termHead">
+    <h2 id="termHead">Pick a term</h2>
+    <div class="doors" id="doors"></div>
+  </section>
+</main>
+
+<footer>
+  <label><input type="checkbox" id="noMotion"> Animations off</label>
+</footer>
+
+<dialog id="termDialog" aria-labelledby="dlgTitle">
+  <div class="dlg-head">
+    <h2 id="dlgTitle"></h2>
+    <form method="dialog"><button class="btn-close">Close</button></form>
+  </div>
+  <p id="dlgNote"></p>
+  <ol class="weeks" id="dlgWeeks"></ol>
+</dialog>
+
+<script src="js/app.js"></script>
+</body>
+</html>
