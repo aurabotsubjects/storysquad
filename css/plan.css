@@ -20,3 +20,5 @@
   .sheet tr,.sheet li{break-inside:avoid}
   .sheet h2{break-after:avoid}
 }
+
+.lesson+.lesson{break-before:page;margin-top:2em}

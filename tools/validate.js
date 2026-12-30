@@ -1,10 +1,10 @@
 // Run: node tools/validate.js
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const window={};
-for(const f of ['t1w01','t1w02'])vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../data/'+f+'.js'),'utf8'),{window});
+for(const f of ['t1w01','t1w02','t1w03'])vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../data/'+f+'.js'),'utf8'),{window});
 const words=s=>s.replace(/<[^>]+>/g,'').split(/\s+/).filter(Boolean).length;
 let bad=0;
-for(const [wk,days] of [[1,window.STORY_DAYS],[2,window.STORY_WEEK2]]){
+for(const [wk,days] of [[1,window.STORY_DAYS],[2,window.STORY_WEEK2],[3,window.STORY_WEEK3]]){
   for(const k of ['mon','tue','wed','thu','fri']){
     const d=days[k],err=m=>{bad++;console.log(`Week ${wk} ${k}: ${m}`)};
     if(!d){bad++;console.log(`Week ${wk}: ${k} is missing`);continue}

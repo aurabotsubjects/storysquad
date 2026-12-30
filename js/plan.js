@@ -39,6 +39,22 @@
         'Day 5 (check): no hints. Students self-mark and you collect the sheets.'
       ],
       character: 'Manaaki: talk about how the tiny girl welcomes Coco in Wednesday’s story, and how we welcome someone new.'
+    },
+    3: {
+      intention: 'We are learning to use adjectives and similes to help our reader picture things, and to put commas in lists.',
+      own: 'I can write a sentence with an adjective or a simile, and use commas correctly in a list.',
+      words: ['platform', 'vanished', 'familiar'],
+      knowledge: [
+        'A simile is a comparison between two things using ‘like’ or ‘as’.',
+        'Editing includes checking that known punctuation and layout conventions have been used correctly.',
+        'Rereading each sentence and paragraph while writing ensures the writing makes sense and sounds right.'
+      ],
+      practice: ['Making edits to draft paragraphs using known punctuation'],
+      sequence: [
+        'Days 1–4: students start on their own from the Learn it box. Teach and model adjectives, similes and list commas during marking.',
+        'Day 5 (check): no hints. Students self-mark and you collect the sheets.'
+      ],
+      character: 'Aroha (Others): talk about how Major makes room for Mrs Rangi in Friday’s story.'
     }
   };
 
@@ -63,7 +79,7 @@
   function keyNames(cfg, nums) { return nums.map(function (n) { return n + ' ' + cfg.keys[n]; }).join(', '); }
 
   function weekPlan(cfg, n) {
-    var w = WEEKS[n], info = cfg.terms[0].weeks[n - 1], days = n === 1 ? window.STORY_DAYS : window.STORY_WEEK2;
+    var w = WEEKS[n], info = cfg.terms[0].weeks[n - 1], days = n === 1 ? window.STORY_DAYS : window['STORY_WEEK' + n];
     var focus = info.keys.split(', ').map(Number);
     var used = {};
     Object.keys(days).forEach(function (k) { days[k].tasks.forEach(function (t) { used[t.k] = 1; }); });
@@ -90,6 +106,38 @@
       section('Special character', '<p>Optional. ' + w.character + '</p>') +
       section('Reflection', '<p>What worked</p>' + lines + '<p>Who needs help</p>' + lines + '<p>What changes next week</p>' + lines) +
       source;
+  }
+
+  var DAYS = ['mon', 'tue', 'wed', 'thu', 'fri'];
+  function dayPlan(cfg, n, k) {
+    var w = WEEKS[n], d = (n === 1 ? window.STORY_DAYS : window['STORY_WEEK' + n])[k], p = window.PLAN_DAYS[n][k];
+    var model = n === 1 && k === 'mon', check = k === 'fri';
+    var text = d.paragraphs.join(' ');
+    var answers = d.tasks.map(function (t) {
+      var found = [], re = new RegExp('\\{' + t.k + ':([^}]+)\\}', 'g'), m;
+      while ((m = re.exec(text))) found.push(esc(m[1]));
+      return ['<b>' + t.k + ' ' + esc(t.n) + '</b>', found.join('; '), esc(t.why)];
+    });
+    var fixes = [], re = /\{([^|}]+)\|([^}]+)\}/g, m;
+    while ((m = re.exec(d.fix))) fixes.push([esc(m[1]), esc(m[2])]);
+    var how = model ? 'Teacher models first (about 20 minutes): show the sheet and key, and think aloud before students hunt.'
+      : check ? 'Check day: no hints. Students work alone, self-mark, and you collect the sheets.'
+      : n === 1 ? 'Guided: students take over one more step than yesterday.'
+      : 'Students start on their own from the Learn it box.';
+    return '<article class="lesson"><h1>' + d.day + ': ' + esc(d.title) + '</h1>' +
+      '<p class="sub">Term 1, Week ' + n + '. ' + how + '</p>' +
+      section('Learning intention', '<p>We are learning to ' + p[0] + '.</p>') +
+      section('Curriculum link', quotes([w.knowledge[p[5]]])) +
+      section('Success criteria', list(['I can find the features in today’s story.', 'I can explain one answer using the test.', 'I can do this: ' + esc(d.yourTurn)])) +
+      section('Teach', list(['<b>Learn it:</b> ' + d.learn, '<b>Model:</b> ' + p[1], '<b>Watch for:</b> ' + p[2], '<b>Story words:</b> ' + p[3] + '.'])) +
+      section('Lesson flow', table(['Time', 'What happens'], [
+        [model ? '8 min' : '0.5 min', model ? 'Introduce the sheet, key, highlighting and numbering.' : 'Read the Learn it box.'],
+        ['1.5 min', 'Read the story quietly.'], ['5 min', 'Hunt for the 12 answers.'], ['2 min', 'Fix the 5 mistakes.'], ['1 min', 'Your turn.'],
+        ['1 min', 'Read the story aloud. Ask what was funny.'], ['3 min', 'Mark, explain, and hear one or two sentences.']])) +
+      section('Answers', table(['Key', 'Answer', 'Why'], answers)) +
+      section('Fix it', table(['Mistake', 'Correction'], fixes)) +
+      section('Support and extension', list(['<b>Support:</b> keys 1, 2 and 3 only, or a reading partner. Pre-teach the story words.', '<b>Extension:</b> ' + p[4]])) +
+      section('Notes for next time', lines + lines) + '</article>';
   }
 
   function termPlan(cfg, term) {
@@ -123,13 +171,23 @@
 
   function render(cfg) {
     var q = new URLSearchParams(location.search);
-    var week = +q.get('week'), termNo = +q.get('term');
+    var week = +q.get('week'), termNo = +q.get('term'), dayKey = q.get('day');
     var term = cfg.terms.filter(function (t) { return t.term === termNo; })[0];
     if (!term && !WEEKS[week]) week = 1;
     Object.keys(WEEKS).forEach(function (n) { link('Week ' + n, 'week=' + n, !term && +n === week); });
     cfg.terms.forEach(function (t) { link('Term ' + t.term + ' overview', 'term=' + t.term, term === t); });
     var box = document.getElementById('plan');
-    box.innerHTML = term ? termPlan(cfg, term) : weekPlan(cfg, week);
+    if (!term) {
+      var nav = document.getElementById('planLinks');
+      nav.appendChild(document.createElement('br'));
+      link('Whole week', 'week=' + week, !dayKey);
+      DAYS.forEach(function (k) { link(k.charAt(0).toUpperCase() + k.slice(1), 'week=' + week + '&day=' + k, dayKey === k); });
+      link('All 5 lessons', 'week=' + week + '&day=all', dayKey === 'all');
+    }
+    box.innerHTML = term ? termPlan(cfg, term)
+      : dayKey === 'all' ? DAYS.map(function (k) { return dayPlan(cfg, week, k); }).join('') + source
+      : DAYS.indexOf(dayKey) > -1 ? dayPlan(cfg, week, dayKey) + source
+      : weekPlan(cfg, week);
     document.title = box.querySelector('h1').textContent;
   }
 

@@ -5,8 +5,9 @@
 
   var DAYS = ['mon', 'tue', 'wed', 'thu', 'fri'];
   var q = new URLSearchParams(location.search);
-  var week = (window.WEEK || q.get('week')) == 2 ? 2 : 1;
-  var days = week === 2 ? window.STORY_WEEK2 : window.STORY_DAYS;
+  var week = +(window.WEEK || q.get('week')) || 1;
+  if (week > 1 && !window['STORY_WEEK' + week]) week = 1;
+  var days = week > 1 ? window['STORY_WEEK' + week] : window.STORY_DAYS;
   var key = window.DAY || q.get('day');
   if (!days[key]) key = 'mon';
   var d = days[key];
@@ -15,7 +16,7 @@
   if (window.PICS) { COLOUR = window.PICS[0]; LINE = window.PICS[1]; }
 
   FX.bindSettings();
-  $('planLink').href = 'plan.html?week=' + week;
+  $('planLink').href = 'plan.html?week=' + week + '&day=' + key;
   document.title = d.day + ' with ' + d.who;
   document.documentElement.style.setProperty('--day', d.band);
   document.documentElement.style.setProperty('--dayink', d.ink);
