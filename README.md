@@ -22,8 +22,11 @@ Run `node tools/validate.js`.
 - Click the small picture to see it large.
 - Sound is off until you tick it. "Animations off" is also followed automatically if the computer asks for reduced motion.
 
+## Lesson plans
+`plan.html?week=1` and `plan.html?term=1`. Story titles and tasks come from the data files. Intentions, curriculum quotes and special character links are at the top of `js/plan.js`.
+
 ## Adding a week
-Add the data file, load it in `day.html` and `js/day.js`, add it to `tools/validate.js`, and raise `BUILT_WEEKS` in `js/app.js`.
+Add the data file, load it in `day.html` and `js/day.js`, add it to `tools/validate.js`, raise `BUILT_WEEKS` in `js/app.js`, and add its plan notes in `js/plan.js`.
 
 ## Fonts
 Lilita One (headings) and Andika (reading text), both self-hosted under the SIL Open Font License.

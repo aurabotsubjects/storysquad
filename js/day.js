@@ -15,6 +15,7 @@
   if (window.PICS) { COLOUR = window.PICS[0]; LINE = window.PICS[1]; }
 
   FX.bindSettings();
+  $('planLink').href = 'plan.html?week=' + week;
   document.title = d.day + ' with ' + d.who;
   document.documentElement.style.setProperty('--day', d.band);
   document.documentElement.style.setProperty('--dayink', d.ink);

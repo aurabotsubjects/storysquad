@@ -52,6 +52,9 @@
     $('dlgTitle').textContent = 'Term ' + term.term + ': ' + term.title;
     var status = term.term === 1 ? 'Stories are ready for Weeks 1 to ' + BUILT_WEEKS + '.' : 'Stories for this term are still being written. Here is the plan.';
     $('dlgNote').textContent = (note ? note + ' ' : '') + status;
+    var overview = el('a', 'btn planlink', 'Term ' + term.term + ' overview');
+    overview.href = 'plan.html?term=' + term.term;
+    $('dlgNote').appendChild(overview);
     var list = $('dlgWeeks');
     list.textContent = '';
     var current = null;
@@ -78,6 +81,9 @@
           row.appendChild(a);
         });
         li.appendChild(row);
+        var plan = el('a', 'btn planlink', 'Lesson plan for week ' + (i + 1));
+        plan.href = 'plan.html?week=' + (i + 1);
+        li.appendChild(plan);
       }
       if (i + 1 === week) current = li;
       list.appendChild(li);
