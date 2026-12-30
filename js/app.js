@@ -1,16 +1,11 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var store = {
-    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  };
-
-  var noMotion = $('noMotion');
-  noMotion.checked = store.get('noMotion') === '1';
-  function applyMotion() { document.documentElement.classList.toggle('no-motion', noMotion.checked); }
-  noMotion.addEventListener('change', function () { store.set('noMotion', noMotion.checked ? '1' : '0'); applyMotion(); });
-  applyMotion();
+  FX.bindSettings();
+  var BUILT_WEEKS = 2; // Term 1 weeks with story files. Raise this as you add weeks.
+  var DAYS = ['mon', 'tue', 'wed', 'thu', 'fri'];
+  function built(term, week) { return term.term === 1 && week >= 1 && week <= BUILT_WEEKS; }
+  function href(i, week) { return 'day.html?day=' + DAYS[i] + (week > 1 ? '&week=' + week : ''); }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -55,7 +50,8 @@
 
   function openTerm(cfg, term, week, note) {
     $('dlgTitle').textContent = 'Term ' + term.term + ': ' + term.title;
-    $('dlgNote').textContent = (note ? note + ' ' : '') + 'Only Term 1, Week 1 is built so far.';
+    var status = term.term === 1 ? 'Stories are ready for Weeks 1 to ' + BUILT_WEEKS + '.' : 'Stories for this term are still being written. Here is the plan.';
+    $('dlgNote').textContent = (note ? note + ' ' : '') + status;
     var list = $('dlgWeeks');
     list.textContent = '';
     var current = null;
@@ -63,11 +59,26 @@
       var li = el('li', i + 1 === week ? 'is-today' : '');
       li.appendChild(el('strong', '', 'Week ' + (i + 1) + ': ' + w.story));
       var names = /^[\d, ]+$/.test(w.keys)
-        ? w.keys.split(', ').map(function (n) { return n + ' ' + cfg.keys[n]; }).join(' · ')
+        ? w.keys.split(', ').map(function (n) { return n + ' ' + cfg.keys[n]; }).join(', ')
         : w.keys;
       li.appendChild(el('small', '', 'Keys: ' + names));
       li.appendChild(el('small', '', 'Editing: ' + w.editing));
-      if (term.term === 1 && i === 0) { [['mon', 'Monday with Tiko'], ['tue', 'Tuesday with Boomer'], ['wed', 'Wednesday with Coco'], ['thu', 'Thursday with Chomp'], ['fri', 'Friday with Major']].forEach(function (d) { var a = el('a', '', 'Open ' + d[1]); a.href = 'day.html?day=' + d[0]; a.style.display = 'block'; li.appendChild(a); }); }
+      if (built(term, i + 1)) {
+        var row = el('div', 'days');
+        cfg.characters.forEach(function (c, n) {
+          var a = el('a', 'btn');
+          a.href = href(n, i + 1);
+          a.style.setProperty('--c', c.colour);
+          a.style.setProperty('--k', c.ink);
+          var img = el('img');
+          img.src = 'img/characters/' + c.id + '.webp';
+          img.alt = '';
+          a.appendChild(img);
+          a.appendChild(el('span', '', c.day));
+          row.appendChild(a);
+        });
+        li.appendChild(row);
+      }
       if (i + 1 === week) current = li;
       list.appendChild(li);
     });
@@ -78,37 +89,59 @@
 
   function render(cfg) {
     document.title = cfg.appName;
-    $('appName').textContent = cfg.appName;
+    FX.letters($('appName'), cfg.appName);
     var today = findToday(cfg);
     $('todayText').textContent = today.message;
+    var ready = today.character && built(today.term, today.week);
+    if (today.character) {
+      var bar = $('todayBar'), face = $('todayFace');
+      bar.style.setProperty('--c', today.character.colour);
+      bar.style.setProperty('--k', today.character.ink);
+      face.src = 'img/characters/' + today.character.id + '.webp';
+      face.hidden = false;
+    }
+    $('todayBtn').textContent = ready ? 'Open today’s story' : 'See the term plan';
+    $('todayBtn').hidden = !today.term;
 
+    // The week a character card opens: this week if it is written, otherwise Week 1.
+    var cardWeek = today.term && built(today.term, today.week) ? today.week : 1;
     cfg.characters.forEach(function (c, i) {
       var li = el('li', today.character === c ? 'is-today' : '');
-      li.style.setProperty('--c', c.colour);
-      li.style.setProperty('--k', c.ink);
-      li.style.setProperty('--i', i);
-      li.appendChild(el('span', 'day', c.day));
+      var b = el('button');
+      b.type = 'button';
+      b.style.setProperty('--c', c.colour);
+      b.style.setProperty('--k', c.ink);
+      b.style.setProperty('--i', i);
+      b.title = 'Open ' + c.name + '’s story, Term 1 week ' + cardWeek;
+      b.appendChild(el('span', 'day', c.day));
       var img = el('img');
       img.src = 'img/characters/' + c.id + '.webp';
       img.alt = '';
-      li.appendChild(img);
-      li.appendChild(el('h3', '', c.name));
-      li.appendChild(el('p', '', c.strength));
+      b.appendChild(img);
+      b.appendChild(el('span', 'name', c.name));
+      b.appendChild(el('span', 'strength', c.strength));
+      b.addEventListener('click', function () { location.href = href(i, cardWeek); });
+      li.appendChild(b);
       $('squad').appendChild(li);
     });
 
     cfg.terms.forEach(function (t) {
-      var b = el('button', 'door');
+      var ok = t.term === 1;
+      var b = el('button', 'door' + (ok ? ' ready' : ''));
       b.type = 'button';
+      var art = el('span', 'art');
       var img = el('img');
       img.src = 'img/covers/term' + t.term + '.webp';
       img.alt = '';
       img.width = 960;
       img.height = 540;
-      b.appendChild(img);
-      b.appendChild(el('span', 'term', 'Term ' + t.term));
-      b.appendChild(el('span', 'title', t.title));
-      b.appendChild(el('span', 'skill', t.skill));
+      art.appendChild(img);
+      b.appendChild(art);
+      var info = el('span', 'info');
+      info.appendChild(el('span', 'title', t.title));
+      info.appendChild(el('span', 'skill', 'Term ' + t.term + ': ' + t.skill));
+      info.appendChild(el('span', 'status', ok ? BUILT_WEEKS + ' weeks ready' : 'Coming soon'));
+      b.appendChild(info);
       b.addEventListener('click', function () {
         openTerm(cfg, t, today.term === t ? today.week : null, '');
       });
@@ -116,7 +149,8 @@
     });
 
     $('todayBtn').addEventListener('click', function () {
-      if (today.term) openTerm(cfg, today.term, today.week, today.message);
+      if (ready) location.href = href(cfg.characters.indexOf(today.character), today.week);
+      else if (today.term) openTerm(cfg, today.term, today.week, today.message);
     });
   }
 
