@@ -55,7 +55,7 @@
 
   function openTerm(cfg, term, week, note) {
     $('dlgTitle').textContent = 'Term ' + term.term + ': ' + term.title;
-    $('dlgNote').textContent = (note ? note + ' ' : '') + 'Only Term 1, Week 1, Monday is built so far.';
+    $('dlgNote').textContent = (note ? note + ' ' : '') + 'Only Term 1, Week 1 is built so far.';
     var list = $('dlgWeeks');
     list.textContent = '';
     var current = null;
@@ -67,7 +67,7 @@
         : w.keys;
       li.appendChild(el('small', '', 'Keys: ' + names));
       li.appendChild(el('small', '', 'Editing: ' + w.editing));
-      if (term.term === 1 && i === 0) { var a = el('a', '', 'Open Monday with Tiko'); a.href = 'day.html'; li.appendChild(a); }
+      if (term.term === 1 && i === 0) { [['mon', 'Monday with Tiko'], ['tue', 'Tuesday with Boomer'], ['wed', 'Wednesday with Coco'], ['thu', 'Thursday with Chomp'], ['fri', 'Friday with Major']].forEach(function (d) { var a = el('a', '', 'Open ' + d[1]); a.href = 'day.html?day=' + d[0]; a.style.display = 'block'; li.appendChild(a); }); }
       if (i + 1 === week) current = li;
       list.appendChild(li);
     });
