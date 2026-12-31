@@ -371,24 +371,24 @@ window.STORY_WEEK6={
     "k": 1,
     "n": "Subject",
     "c": "#ffd45c",
-    "p": "2 subjects: sentences starting “He carried” and “The cake”",
+    "p": "2 subjects: sentences starting “He carried” and “The cake sailed”",
     "test": "Who or what is doing the verb?",
     "why": "It is who or what does the action.",
     "hint": [
      "He carried",
-     "The cake"
+     "The cake sailed"
     ]
    },
    {
     "k": 2,
     "n": "Verb",
     "c": "#ff9f8a",
-    "p": "2 verbs: the first verb in the sentences starting “He carried” and “The cake”",
+    "p": "2 verbs: the first verb in the sentences starting “He carried” and “The cake sailed”",
     "test": "What happens?",
     "why": "They tell us what happens.",
     "hint": [
      "He carried",
-     "The cake"
+     "The cake sailed"
     ]
    },
    {

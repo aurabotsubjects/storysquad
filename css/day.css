@@ -89,15 +89,15 @@ aside{position:sticky;top:8px}
 .a4 .a{transition:none}
 .a4 .a sup{font-size:7pt;top:-.9em}
 .a4 .a.on sup{animation:none}
-#paper{font-size:14pt;line-height:1.8}
-#paperFix .m s{text-decoration:none}#paperFix .m b{display:none;color:#056b2d}
-#paperFix .m.on s{color:#b00020;text-decoration:line-through}#paperFix .m.on b{display:inline;margin-left:4px}
-#hunt{list-style:none;padding:0;margin:0}
-#hunt li{display:grid;grid-template-columns:7mm 1fr 5mm;gap:2mm;padding:.8mm 0;border-bottom:1px solid #bbb}
-#hunt .badge img{display:block;width:6.5mm;height:6.5mm;margin-top:.5mm}
-#hunt i{display:block;width:6mm;height:6mm;border:2px solid var(--ink);border-radius:50%;text-align:center;font:normal 700 9pt/5mm 'Andika',sans-serif;background:var(--c)}
-#hunt small{display:block;color:#333}
-#hunt u{width:5mm;height:5mm;border:2px solid var(--ink)}
+:is(#paper,.paper){font-size:14pt;line-height:1.8}
+:is(#paperFix,.paperFix) .m s{text-decoration:none}:is(#paperFix,.paperFix) .m b{display:none;color:#056b2d}
+:is(#paperFix,.paperFix) .m.on s{color:#b00020;text-decoration:line-through}:is(#paperFix,.paperFix) .m.on b{display:inline;margin-left:4px}
+:is(#hunt,.hunt){list-style:none;padding:0;margin:0}
+:is(#hunt,.hunt) li{display:grid;grid-template-columns:7mm 1fr 5mm;gap:2mm;padding:.8mm 0;border-bottom:1px solid #bbb}
+:is(#hunt,.hunt) .badge img{display:block;width:6.5mm;height:6.5mm;margin-top:.5mm}
+:is(#hunt,.hunt) i{display:block;width:6mm;height:6mm;border:2px solid var(--ink);border-radius:50%;text-align:center;font:normal 700 9pt/5mm 'Andika',sans-serif;background:var(--c)}
+:is(#hunt,.hunt) small{display:block;color:#333}
+:is(#hunt,.hunt) u{width:5mm;height:5mm;border:2px solid var(--ink)}
 .rule{height:6mm;border-bottom:1px solid #777}
 
 @media screen and (max-width:850px){

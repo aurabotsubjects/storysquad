@@ -12,6 +12,9 @@ To test "Today", add `?date=2027-02-03` to the web address.
 ## Try it on your computer
 Run `python3 -m http.server` in this folder, then open http://localhost:8000.
 
+## Printing and offline use
+`print.html` prints a week of sheets or answers, the teacher prompt sheet and the key poster. The site works offline after one visit online. After adding or renaming files, run `node tools/make-offline.js`.
+
 ## Check the stories
 Run `node tools/validate.js`.
 
