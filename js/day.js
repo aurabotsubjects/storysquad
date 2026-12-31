@@ -19,6 +19,7 @@
   if (window.PICS) { COLOUR = window.PICS[0]; LINE = window.PICS[1]; }
 
   FX.bindSettings();
+  FX.store.set('last', JSON.stringify({ q: '?day=' + key + path, text: 'Term ' + term + ', Week ' + week + ', ' + d.day }));
   $('planLink').href = 'plan.html?' + (term > 1 ? 'term=' + term + '&' : '') + 'week=' + week + '&day=' + key;
   document.title = d.day + ' with ' + d.who;
   document.documentElement.style.setProperty('--day', d.band);

@@ -2,7 +2,7 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   FX.bindSettings();
-  var BUILT = { 1: 10, 2: 10, 3: 10 }; // Weeks with story files in each term. Raise these as you add weeks.
+  var BUILT = { 1: 10, 2: 10, 3: 10, 4: 10 }; // Weeks with story files in each term. Raise these as you add weeks.
   var DAYS = ['mon', 'tue', 'wed', 'thu', 'fri'];
   function built(term, week) { return week >= 1 && week <= (BUILT[term.term] || 0); }
   function href(i, week, term) { return 'day.html?day=' + DAYS[i] + (term > 1 ? '&term=' + term : '') + (week > 1 ? '&week=' + week : ''); }
@@ -67,6 +67,9 @@
       li.appendChild(el('small', '', 'Keys: ' + names));
       li.appendChild(el('small', '', 'Editing: ' + w.editing));
       if (built(term, i + 1)) {
+        var pw = el('a', 'btn', 'Print week');
+        pw.href = 'print.html?term=' + term.term + '&week=' + (i + 1);
+        li.appendChild(pw);
         var row = el('div', 'days');
         cfg.characters.forEach(function (c, n) {
           var a = el('a', 'btn');

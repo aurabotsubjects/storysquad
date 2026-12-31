@@ -124,3 +124,5 @@ window.FX = (function () {
 
   return { store: store, moving: moving, bindSettings: bindSettings, letters: letters, slam: slam, confetti: confetti, sound: sound };
 })();
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
